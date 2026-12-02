@@ -25,6 +25,7 @@
   },
   "overrides": {
     "postcss": "^8.5.31",
-    "compression": "^1.8.2"
+    "compression": "^1.8.2",
+    "cross-spawn": "^8.0.0"
   }
 }
