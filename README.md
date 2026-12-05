@@ -48,7 +48,7 @@ A premium portfolio website built with **Next.js 15**, **TypeScript**, and **Rea
 
 ### Prerequisites
 
-- Node.js 18.18 or later (Next.js 15.5.29 requires `^18.18.0 || ^19.8.0 || >= 20.0.0`)
+- Node.js 22.13 or later. Next.js 15.5.29 itself accepts `^18.18.0 || ^19.8.0 || >= 20.0.0`, but the dev toolchain (`eslint`, `serve`) pulls `cross-spawn@8` through the `overrides` pin in `package.json`, and that release requires Node `>=22.13.0`. Installing on an older Node emits `EBADENGINE` warnings.
 - npm
 
 ### Installation
