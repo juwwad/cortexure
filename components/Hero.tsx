@@ -232,11 +232,10 @@ export default function Hero() {
                     {'Where '}
                     <em>
                         intelligence
-                        {/* The shimmer is a decorative duplicate of the word above;
-                            hiding it keeps the H1 from being announced twice. */}
-                        <span className="hero-shimmer" aria-hidden="true">
-                            intelligence
-                        </span>
+                        {/* Decorative shimmer overlay. Its word is generated content
+                            (`data-word`), not a text node, so it stays out of the H1's
+                            text layer; aria-hidden keeps it out of the accessible name. */}
+                        <span className="hero-shimmer" aria-hidden="true" data-word="intelligence" />
                     </em>
                     <br />
                     meets precision form

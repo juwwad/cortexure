@@ -239,9 +239,7 @@ h1.hero-title {
 }
 h1.hero-title em { position: relative; font-style: normal; color: var(--green); }
 /* Hidden by default so browsers without background-clip:text never render a
-   second, visible copy of the word. `user-select: none` keeps the decorative
-   duplicate out of copied text and selection, where generated content never
-   appeared. */
+   second, visible copy of the word. */
 h1.hero-title .hero-shimmer { display: none; user-select: none; }
 /* A soft highlight sweeps across the highlighted word. This is a transform on an
    overlay layer, so the sweep runs on the compositor; animating
@@ -253,22 +251,27 @@ h1.hero-title .hero-shimmer { display: none; user-select: none; }
     background-clip: text;
     color: transparent;
   }
-  /* The shimmer text is a real span rather than `::after { content: attr(...) }`
-     because generated content is folded into the H1's accessible name, which
-     made screen readers announce "intelligence" twice. The span carries
-     aria-hidden, so the visible word stays the only name contribution. */
+  /* The shimmer overlay is a real element rather than `::after { content: attr() }`
+     on the <em>, because generated content on the <em> is folded into the H1's
+     accessible name and made screen readers announce "intelligence" twice. The
+     word itself is generated content *inside* the aria-hidden overlay: a pseudo-
+     element never contributes to innerText/textContent, so the H1's text layer
+     holds the word once, and the overlay's aria-hidden keeps it out of the name. */
   h1.hero-title .hero-shimmer {
     display: block;
     position: absolute; inset: 0;
     white-space: nowrap;
-    background: linear-gradient(100deg, transparent 42%, rgba(255,255,255,.92) 50%, transparent 58%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
     transform: translateX(-120%);
     animation: titleShimmer 6s ease-in-out infinite;
     will-change: transform;
     pointer-events: none;
+  }
+  h1.hero-title .hero-shimmer::after {
+    content: attr(data-word);
+    background: linear-gradient(100deg, transparent 42%, rgba(255,255,255,.92) 50%, transparent 58%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 @keyframes titleShimmer {
