@@ -31,8 +31,8 @@ export default function Home() {
         <About />
         <div className="divider"></div>
         <Testimonials />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }
