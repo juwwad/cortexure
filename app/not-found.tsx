@@ -32,8 +32,8 @@ export default function NotFound() {
             </Link>
           </div>
         </section>
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }
